@@ -1,5 +1,6 @@
 from tkinter import *
 from tkinter import messagebox
+from tkinter.filedialog import *
 root = Tk()
 root.geometry("400x550")
 root.config(bg="grey")
@@ -36,20 +37,35 @@ def edit():
     entry4.delete(0,END)
     entry4.insert(0,contact_info[2])
 
+def delete():
+    selected_row = listbox1.curselection()
+    for i in selected_row[::-1]:
+        listbox1.delete(i)
 
+def open():
+    file = askopenfile(title="open")
+    listbox1.delete(0,END)
+    items = file.readlines()
+    for i in items:
+        listbox1.insert(END,i)
 
-
-
+def save():
+    file2 = asksaveasfile(defaultextension=".txt")
+    for i in listbox1.get(0,END):
+        print(i,file=file2)
+        listbox1.delete(0,END)
 
 
 button1 = Button(root,text="Update/Add",command=add)
 button1.place(x=280,y=160)
 button2 = Button(root,text="Edit",font=(5),command=edit)
 button2.place(x=60,y=460)
-button3 = Button(root,text="Save",font=(5))
+button3 = Button(root,text="Save",font=(5),command=save)
 button3.place(x=160,y=460)
-button4 = Button(root,text="Delete",font=(5))
+button4 = Button(root,text="Delete",font=(5),command=delete)
 button4.place(x=260,y=460)
+button5 = Button(root,text="Open",command=open)
+button5.place(x=280,y=130)
 
 
 label1 = Label(root,text="Address book app",font=("Ariel",22))
